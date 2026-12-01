@@ -1,0 +1,9 @@
+# Common terminal hit requirement for the Run 1A four-path comparison.
+physics.filters.AprTrkDe80m70pKSFilter.KalSeedCuts[0].minNStrawHits : 12
+physics.filters.AprTrkDe80m70pKSFilter.KalSeedCuts[1].minNStrawHits : 12
+physics.filters.AprTrkDe80m70pD0200KSFilter.KalSeedCuts[0].minNStrawHits : 12
+physics.filters.AprTrkDe80m70pD0200KSFilter.KalSeedCuts[1].minNStrawHits : 12
+physics.filters.CprTrkDe80m70pKSFilter.KalSeedCuts[0].minNStrawHits : 12
+physics.filters.CprTrkDe80m70pKSFilter.KalSeedCuts[1].minNStrawHits : 12
+physics.filters.CprTrkDe80m70pD0200KSFilter.KalSeedCuts[0].minNStrawHits : 12
+physics.filters.CprTrkDe80m70pD0200KSFilter.KalSeedCuts[1].minNStrawHits : 12

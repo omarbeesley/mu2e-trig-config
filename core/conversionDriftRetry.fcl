@@ -1,0 +1,44 @@
+#include "mu2e-trig-config/core/conversionPaths.fcl"
+
+# Retry ambiguous drift sides using the same five annealing temperatures as the study.
+physics.producers.FullFitA : {
+  @table::physics.producers.TrigAprKSF
+  module_type : DriftAmbiguityLoopHelixFit
+  BranchEnabled : true
+  BranchMinActive : 5
+  BranchTargetActive : 10
+  BranchMinStored : 10
+  BranchMaxFitsPerEvent : 4
+  BranchMinAnchorDeltaZ : 100 # Minimum z separation of the two drift-side anchors (mm)
+  FieldSampleMaxRadius : 700  # Maximum radius for sampling the seed magnetic field (mm)
+  MaxDirectionMismatch : 0.01 # Maximum allowed 1 - abs(dot product) between seed directions
+  FieldRangeSamples : 100     # Number of trajectory positions checked against the field map
+  BranchFitSettings : {
+    @table::physics.producers.TrigAprKSF.FitSettings
+    MetaIterationSettings : [
+      [7.6602540378443855, CADSHU], [3.3301270189221928, CADSHU],
+      [1.1650635094610964, CADSHU], [0.08253175473054819, CADSHU], [0.0, CADSHU]
+    ]
+    CADSHUSettings : [
+      [60, 1000000, 0, 5, "DriftDt:NullDriftVar:LongVal", "Drift:Null:Inactive", "", 0],
+      [40, 1000000, 0, 5, "DriftDt:NullDriftVar:LongVal", "Drift:Null:Inactive", "", 0],
+      [30, 1000000, 0, 5, "DriftDt:NullDriftVar:LongVal", "Drift:Null:Inactive", "", 0],
+      [20, 20,      0, 5, "DriftDt:NullDriftVar:LongVal", "Drift:Null:Inactive", "", 0],
+      [20, 20,      0, 5, "DriftDt:NullDriftVar:LongVal", "Drift:Null:Inactive", "", 0]
+    ]
+    StrawXingUpdaterSettings : [
+      [2.5, 10, true, 0], [2.5, 10, true, 0], [2.5, 5, true, 0],
+      [2.5, 5, true, 0], [2.5, 5, true, 0]
+    ]
+    BkgANNSHUSettings : []
+    DriftANNSHUSettings : []
+    Chi2SHUSettings : []
+    PanelDiagSHUSettings : []
+    HitReferencePiece : [ DOCA, DOCA, DOCA, DOCA, DOCA ]
+    XingReferencePiece : [ DOCA, DOCA, DOCA, DOCA, DOCA ]
+  }
+}
+physics.producers.FullFitA.ModuleSettings.HelixSeedCollections : [ PickedA ]
+physics.producers.FullFitA.KKFitSettings.AddHits : true
+physics.producers.FullFitAT : @local::physics.producers.FullFitA
+physics.producers.FullFitAT.ModuleSettings.HelixSeedCollections : [ PickedAT ]

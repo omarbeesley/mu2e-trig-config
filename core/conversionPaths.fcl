@@ -1,0 +1,51 @@
+# Replace the two downstream APR paths in the Run 1A conversion menu.
+#include "Offline/TrkPatRec/fcl/jointHelixSeed.fcl"
+
+physics.filters.AprTrkDe80m70pTCFilter.timeClusterCollection : SharedRawTC
+physics.filters.AprTrkDe80m70pTCFilter.ComboHitCollection : TrigMakeSH
+physics.filters.AprTrkDe80m70pD0200TCFilter.timeClusterCollection : SharedRawTC
+physics.filters.AprTrkDe80m70pD0200TCFilter.ComboHitCollection : TrigMakeSH
+physics.filters.AprTrkDe80m70pHSFilter.helixSeedCollection : NewSeeds
+physics.filters.AprTrkDe80m70pD0200HSFilter.helixSeedCollection : NewSeeds
+
+# A short seed on the tight path requires a compatible calorimeter cluster.
+physics.filters.AprTrkDe80m70pD0200HSFilter.module_type : StrawHelixFilter
+physics.filters.AprTrkDe80m70pD0200HSFilter.posHelicitySelection.minNStrawHits : 8
+physics.filters.AprTrkDe80m70pD0200HSFilter.negHelicitySelection.minNStrawHits : 8
+physics.filters.AprTrkDe80m70pD0200HSFilter.posHelicitySelection.minHitRatio : 0
+physics.filters.AprTrkDe80m70pD0200HSFilter.negHelicitySelection.minHitRatio : 0
+physics.filters.AprTrkDe80m70pD0200HSFilter.posHelicitySelection.maxEDepAvg : 0.0025
+physics.filters.AprTrkDe80m70pD0200HSFilter.negHelicitySelection.maxEDepAvg : 0.0025
+physics.filters.AprTrkDe80m70pD0200HSFilter.posHelicitySelection.nativeMinUnanchoredHits : 11
+physics.filters.AprTrkDe80m70pD0200HSFilter.negHelicitySelection.nativeMinUnanchoredHits : 11
+physics.filters.AprTrkDe80m70pD0200HSFilter.posHelicitySelection.nativeInlierQTolerance : 0.001
+physics.filters.AprTrkDe80m70pD0200HSFilter.negHelicitySelection.nativeInlierQTolerance : 0.001
+
+physics.producers.PickedA : {
+  module_type : SelectTriggerHelices
+  triggerInfo : AprTrkDe80m70pHSFilter
+  sourceSeeds : NewSeeds
+}
+physics.producers.PickedAT : {
+  @table::physics.producers.PickedA
+  triggerInfo : AprTrkDe80m70pD0200HSFilter
+}
+
+physics.producers.FullFitA : @local::physics.producers.TrigAprKSF
+physics.producers.FullFitA.ModuleSettings.HelixSeedCollections : [ PickedA ]
+physics.producers.FullFitA.KKFitSettings.AddHits : true
+physics.producers.FullFitAT : @local::physics.producers.FullFitA
+physics.producers.FullFitAT.ModuleSettings.HelixSeedCollections : [ PickedAT ]
+physics.filters.AprTrkDe80m70pKSFilter.kalSeedCollections : [ FullFitA ]
+physics.filters.AprTrkDe80m70pD0200KSFilter.kalSeedCollections : [ FullFitAT ]
+
+physics.apr_TrkDe_80m70p : [
+  AprTrkDe80m70pPS, CaloHitMakerFast, CaloClusterFast, TrigMakeSD, TrigMakeSH, TrigMakePH,
+  TrigFlagPH, TrigTZClusterFinder, TrigCalTimePeakFinder, SharedRawTC, AprTrkDe80m70pTCFilter,
+  NewSeeds, AprTrkDe80m70pHSFilter, PickedA, FullFitA, AprTrkDe80m70pKSFilter
+]
+physics.apr_TrkDe_80m70p_D0200 : [
+  AprTrkDe80m70pD0200PS, CaloHitMakerFast, CaloClusterFast, TrigMakeSD, TrigMakeSH, TrigMakePH,
+  TrigFlagPH, TrigTZClusterFinder, TrigCalTimePeakFinder, SharedRawTC, AprTrkDe80m70pD0200TCFilter,
+  NewSeeds, AprTrkDe80m70pD0200HSFilter, PickedAT, FullFitAT, AprTrkDe80m70pD0200KSFilter
+]
