@@ -1,0 +1,4 @@
+# The 30 and 50 standalone paths share this filter in the December Run 1A menu.
+# Apply after configuring the joint finder. Counts refer to straw hits on the helix seed.
+physics.filters.AprHlx50HSFilter.posHelicitySelection.minNStrawHits: 16
+physics.filters.AprHlx50HSFilter.negHelicitySelection.minNStrawHits: 16
