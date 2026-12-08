@@ -1,0 +1,23 @@
+# Optional wider search for the same IPA calibration trigger. Include this file once
+# after building the Run 1A joint menu. It also includes the calibration filter and prescale.
+#include "mu2e-trig-config/core/jointIpaCalibration.fcl"
+
+physics.producers.JointIpaSeeds: {
+  @table::physics.producers.NewSeeds
+  module_type: MixedCaloJointFinder
+  adaptiveMode: 3
+  # Cover the 30-50 MeV/c absorber calibration sample with enough straws to fire its filter.
+  minInliers: @local::physics.filters.JointIpaHSFilter.posHelicitySelection.minNStrawHits
+  maxMomentum: 50  # MeV/c
+  minPt: 12  # MeV/c, minimum transverse momentum for a trial circle
+  ProtectedEnabled: false  # the calibration filter reads only the ordinary collection
+}
+physics.producers.JointIpaSeeds.maxPt: @local::physics.producers.JointIpaSeeds.maxMomentum
+physics.filters.JointIpaHSFilter.helixSeedCollection: JointIpaSeeds
+# Same preselection as jointIpaCalibration.fcl, with the wider finder before the filter.
+physics.joint_HlxDe_30p_IPA: [
+  TriggerableTrigger, Prefetch, TprHlxDe30pIPAPS, CaloHitMakerFast, CaloClusterFast,
+  TrigMakeSD, TrigMakeSH, TrigMakePH, TrigFlagPH, TrigTZClusterFinder, AprHlx50TCFilter,
+  TrigCalTimePeakFinder, SharedRawTC,
+  JointIpaSeeds, JointIpaHSFilter, JointIpaTriggerInfoMerger
+]

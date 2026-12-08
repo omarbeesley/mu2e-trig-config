@@ -1,0 +1,15 @@
+# Optional downstream absorber calibration path for the Run 1A joint menu.
+# Include after building the menu. Apply the existing IPA cuts to the ordinary joint seeds.
+
+physics.filters.JointIpaHSFilter: {
+  @table::physics.filters.TprHlxDe30pIPAHSFilter
+  helixSeedCollection: NewSeeds
+}
+physics.producers.JointIpaTriggerInfoMerger: @local::physics.producers.TprHlxDe30pIPATriggerInfoMerger
+physics.joint_HlxDe_30p_IPA: [
+  TriggerableTrigger, Prefetch, TprHlxDe30pIPAPS, CaloHitMakerFast, CaloClusterFast,
+  TrigMakeSD, TrigMakeSH, TrigMakePH, TrigFlagPH, TrigTZClusterFinder, AprHlx50TCFilter,
+  TrigCalTimePeakFinder, SharedRawTC,
+  NewSeeds, JointIpaHSFilter, JointIpaTriggerInfoMerger
+]
+physics.trigger_paths: [ @sequence::physics.trigger_paths, joint_HlxDe_30p_IPA ]
