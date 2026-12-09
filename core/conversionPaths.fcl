@@ -9,26 +9,23 @@ physics.filters.AprTrkDe80m70pHSFilter.helixSeedCollection : NewSeeds
 physics.filters.AprTrkDe80m70pD0200HSFilter.helixSeedCollection : NewSeeds
 
 # A short seed on the tight path requires a compatible calorimeter cluster.
-physics.filters.AprTrkDe80m70pD0200HSFilter.module_type : StrawHelixFilter
 physics.filters.AprTrkDe80m70pD0200HSFilter.posHelicitySelection.minNStrawHits : 8
 physics.filters.AprTrkDe80m70pD0200HSFilter.negHelicitySelection.minNStrawHits : 8
 physics.filters.AprTrkDe80m70pD0200HSFilter.posHelicitySelection.minHitRatio : 0
 physics.filters.AprTrkDe80m70pD0200HSFilter.negHelicitySelection.minHitRatio : 0
 physics.filters.AprTrkDe80m70pD0200HSFilter.posHelicitySelection.maxEDepAvg : 0.0025
 physics.filters.AprTrkDe80m70pD0200HSFilter.negHelicitySelection.maxEDepAvg : 0.0025
-physics.filters.AprTrkDe80m70pD0200HSFilter.posHelicitySelection.nativeMinUnanchoredHits : 11
-physics.filters.AprTrkDe80m70pD0200HSFilter.negHelicitySelection.nativeMinUnanchoredHits : 11
-physics.filters.AprTrkDe80m70pD0200HSFilter.posHelicitySelection.nativeInlierQTolerance : 0.001
-physics.filters.AprTrkDe80m70pD0200HSFilter.negHelicitySelection.nativeInlierQTolerance : 0.001
+physics.filters.AprTrkDe80m70pD0200HSFilter.posHelicitySelection.strawCuts.minHitsWithoutCalo : 11
+physics.filters.AprTrkDe80m70pD0200HSFilter.negHelicitySelection.strawCuts.minHitsWithoutCalo : 11
 
 physics.producers.PickedA : {
-  module_type : SelectTriggerHelices
-  triggerInfo : AprTrkDe80m70pHSFilter
-  sourceSeeds : NewSeeds
+  module_type : TriggerInfoToCollections
+  triggerInfoName : AprTrkDe80m70pHSFilter
+  copyHelicesFrom : NewSeeds
 }
 physics.producers.PickedAT : {
   @table::physics.producers.PickedA
-  triggerInfo : AprTrkDe80m70pD0200HSFilter
+  triggerInfoName : AprTrkDe80m70pD0200HSFilter
 }
 
 physics.producers.FullFitA : @local::physics.producers.TrigAprKSF
