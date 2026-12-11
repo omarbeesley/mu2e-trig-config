@@ -15,8 +15,11 @@ physics.filters.AprTrkDe80m70pD0200HSFilter.posHelicitySelection.minHitRatio : 0
 physics.filters.AprTrkDe80m70pD0200HSFilter.negHelicitySelection.minHitRatio : 0
 physics.filters.AprTrkDe80m70pD0200HSFilter.posHelicitySelection.maxEDepAvg : 0.0025
 physics.filters.AprTrkDe80m70pD0200HSFilter.negHelicitySelection.maxEDepAvg : 0.0025
-physics.filters.AprTrkDe80m70pD0200HSFilter.posHelicitySelection.strawCuts.minHitsWithoutCalo : 11
-physics.filters.AprTrkDe80m70pD0200HSFilter.negHelicitySelection.strawCuts.minHitsWithoutCalo : 11
+physics.filters.AprTrkDe80m70pD0200HSFilter.posHelicitySelection.strawCuts : {
+#include "Offline/TrkFilters/fcl/jointStrawCuts.fcl"
+  minHitsWithoutCalo : 11
+}
+physics.filters.AprTrkDe80m70pD0200HSFilter.negHelicitySelection.strawCuts : @local::physics.filters.AprTrkDe80m70pD0200HSFilter.posHelicitySelection.strawCuts
 
 physics.producers.PickedA : {
   module_type : TriggerInfoToCollections
