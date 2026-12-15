@@ -7,7 +7,7 @@ physics.filters.JointIpaHSFilter: {
 }
 physics.producers.JointIpaTriggerInfoMerger: @local::physics.producers.TprHlxDe30pIPATriggerInfoMerger
 physics.joint_HlxDe_30p_IPA: [
-  TriggerableTrigger, Prefetch, TprHlxDe30pIPAPS, CaloHitMakerFast, CaloClusterFast,
+  @sequence::TrigRecoSequences.cfoDataGen, TprHlxDe30pIPAPS, CaloHitMakerFast, CaloClusterFast,
   TrigMakeSD, TrigMakeSH, TrigMakePH, TrigFlagPH, TrigTZClusterFinder, AprHlx50TCFilter,
   TrigCalTimePeakFinder, SharedRawTC,
   NewSeeds, JointIpaHSFilter, JointIpaTriggerInfoMerger

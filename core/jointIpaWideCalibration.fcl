@@ -4,8 +4,12 @@
 
 physics.producers.JointIpaSeeds: {
   @table::physics.producers.NewSeeds
-  module_type: MixedCaloJointFinder
-  adaptiveMode: 3
+  pruneWindings: true
+  qMin: 0.0005
+  qMax: 0.0255
+  frequencies: 21
+  targetMinPitch: 39.2156862745098  # 1 / qMax, mm/rad
+  targetMaxPitch: 2100
   # Cover the 30-50 MeV/c absorber calibration sample with enough straws to fire its filter.
   minInliers: @local::physics.filters.JointIpaHSFilter.posHelicitySelection.minNStrawHits
   maxMomentum: 50  # MeV/c
@@ -16,7 +20,7 @@ physics.producers.JointIpaSeeds.maxPt: @local::physics.producers.JointIpaSeeds.m
 physics.filters.JointIpaHSFilter.helixSeedCollection: JointIpaSeeds
 # Same preselection as jointIpaCalibration.fcl, with the wider finder before the filter.
 physics.joint_HlxDe_30p_IPA: [
-  TriggerableTrigger, Prefetch, TprHlxDe30pIPAPS, CaloHitMakerFast, CaloClusterFast,
+  @sequence::TrigRecoSequences.cfoDataGen, TprHlxDe30pIPAPS, CaloHitMakerFast, CaloClusterFast,
   TrigMakeSD, TrigMakeSH, TrigMakePH, TrigFlagPH, TrigTZClusterFinder, AprHlx50TCFilter,
   TrigCalTimePeakFinder, SharedRawTC,
   JointIpaSeeds, JointIpaHSFilter, JointIpaTriggerInfoMerger

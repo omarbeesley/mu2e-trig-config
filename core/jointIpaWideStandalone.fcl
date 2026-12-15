@@ -1,0 +1,10 @@
+# Alternative to jointIpaWideCalibration.fcl for low-momentum absorber electrons.
+# Keep the wide finder and the IPA prescale. Use the positive-helicity standalone
+# selection to allow smaller impact parameters than the standard IPA filter.
+#include "mu2e-trig-config/core/jointIpaWideCalibration.fcl"
+
+physics.filters.JointIpaHSFilter: @local::physics.filters.AprHlx50HSFilter
+physics.filters.JointIpaHSFilter.helixSeedCollection: JointIpaSeeds
+physics.filters.JointIpaHSFilter.negHelicitySelection.configured: false
+physics.filters.JointIpaHSFilter.posHelicitySelection.minMomentum: @local::physics.filters.TprHlxDe30pIPAHSFilter.posHelicitySelection.minMomentum
+physics.filters.JointIpaHSFilter.posHelicitySelection.minNStrawHits: @local::physics.filters.TprHlxDe30pIPAHSFilter.posHelicitySelection.minNStrawHits
